@@ -610,7 +610,10 @@
         <div class="modal-footer-bar">
           <div class="modal-step">
             <button type="button" (click)="stepCarpetModal(-1)" aria-label="اثر پیشین">
-              › پیشین
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+              <span>پیشین</span>
             </button>
             @if (selectedCarpetPosition(); as pos) {
               <span class="modal-count">
@@ -618,7 +621,10 @@
               </span>
             }
             <button type="button" (click)="stepCarpetModal(1)" aria-label="اثر بعدی">
-              بعدی ‹
+              <span>بعدی</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
           </div>
         </div>

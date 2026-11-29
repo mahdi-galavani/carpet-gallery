@@ -1700,6 +1700,9 @@ a.contact-value:hover {
 }
 
 .modal-step button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--bg-ivory);
   border: 0;
   border-radius: 10px;
