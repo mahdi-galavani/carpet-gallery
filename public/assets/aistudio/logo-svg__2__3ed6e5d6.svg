@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">MAH Persian Silk Carpets</title>
+  <desc id="desc">Editable vector logo with a Persian floral emblem, MAH wordmark, and Qom Iran signature.</desc>
+
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--gold-light, #f8d99a)"/>
+      <stop offset=".38" stop-color="var(--gold, #c68a3d)"/>
+      <stop offset=".68" stop-color="var(--gold-deep, #8e5420)"/>
+      <stop offset="1" stop-color="var(--gold-light, #f8d99a)"/>
+    </linearGradient>
+    <filter id="soft-depth" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feOffset dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      :root {
+        --gold-light: #f8d99a;
+        --gold: #c68a3d;
+        --gold-deep: #8e5420;
+        --ink: #092b3a;
+      }
+      .gold-fill { fill: url(#gold); }
+      .gold-line {
+        fill: none; stroke: url(#gold); stroke-width: 7;
+        stroke-linecap: round; stroke-linejoin: round;
+      }
+      .wordmark {
+        fill: url(#gold);
+        font-family: "Cinzel", "Times New Roman", serif;
+        font-size: 150px; font-weight: 500; letter-spacing: 25px;
+      }
+      .subtitle {
+        fill: url(#gold);
+        font-family: "Cinzel", "Times New Roman", serif;
+        font-size: 37px; letter-spacing: 11px;
+      }
+      .location {
+        fill: url(#gold);
+        font-family: "Cinzel", "Times New Roman", serif;
+        font-size: 34px; letter-spacing: 18px;
+      }
+    </style>
+  </defs>
+
+  <!-- Remove or hide this group for a transparent standalone mark. -->
+  <g id="optional-background" style="display:none">
+    <rect width="1000" height="1000" fill="var(--ink)"/>
+  </g>
+
+  <!-- Floral / Persian arabesque symbol -->
+  <g id="emblem" class="gold-line" filter="url(#soft-depth)">
+    <!-- flowing stem -->
+    <path d="M500 440
+             C490 382 430 348 397 302
+             C363 255 385 206 425 164
+             C450 137 467 110 455 75
+             C447 53 431 37 416 25"/>
+    <path d="M500 440
+             C520 382 548 340 548 294
+             C548 263 532 240 510 219"/>
+    <!-- left and right leaves -->
+    <path d="M476 383 C431 375 397 351 384 319 C421 323 455 343 476 383Z"/>
+    <path d="M490 408 C450 405 420 390 402 365 C441 363 472 378 490 408Z"/>
+    <path d="M520 374 C558 360 582 333 587 300 C554 311 529 336 520 374Z"/>
+    <path d="M516 411 C552 401 578 381 590 351 C555 357 529 378 516 411Z"/>
+    <!-- tulip petals -->
+    <path d="M500 278 C470 255 462 220 477 187 C500 205 509 237 500 278Z"/>
+    <path d="M502 278 C495 237 510 199 540 177 C547 213 531 251 502 278Z"/>
+    <path d="M501 278 C521 236 552 216 586 220 C572 253 540 274 501 278Z"/>
+    <path d="M499 278 C464 279 432 260 418 229 C452 225 483 245 499 278Z"/>
+    <path d="M500 278 C480 299 478 325 493 348 C512 326 514 300 500 278Z"/>
+    <!-- central petal detail -->
+    <path d="M500 254 C494 235 496 218 504 204"/>
+    <!-- lower flourish -->
+    <path d="M500 440 C478 418 449 411 421 421"/>
+    <path d="M500 440 C529 421 557 420 580 436"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g id="wordmark" text-anchor="middle">
+    <text class="wordmark" x="500" y="635">MAH</text>
+    <text class="subtitle" x="500" y="704">PERSIAN SILK CARPETS</text>
+  </g>
+
+  <!-- Divider and central diamond -->
+  <g id="divider" class="gold-line" stroke-width="3">
+    <path d="M245 765 H755"/>
+    <path d="M500 750 L516 765 L500 780 L484 765 Z" class="gold-fill" stroke="none"/>
+  </g>
+
+  <text id="location" class="location" x="500" y="838" text-anchor="middle">QOM  •  IRAN</text>
+</svg>
