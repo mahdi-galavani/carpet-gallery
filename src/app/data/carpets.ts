@@ -352,9 +352,79 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-export const SOCIAL_LINKS = {
-  instagram: '',
-  whatsapp: '',
-  telegram: '',
-  phone: '+989123456789',
-};
+export interface ContactItem {
+  id: string;
+  label: string;
+  value: string;
+  note?: string;
+  href?: string;
+  icon: 'location' | 'phone' | 'mail' | 'clock';
+  ltr?: boolean;
+}
+
+export interface SocialChannel {
+  id: string;
+  name: string;
+  handle: string;
+  description: string;
+  href: string;
+  icon: 'instagram' | 'telegram' | 'whatsapp' | 'link';
+  ltr?: boolean;
+}
+
+export const CONTACT_ITEMS: ContactItem[] = [
+  {
+    id: 'address',
+    label: 'آدرس گالری و کارگاه',
+    value: 'قم، خیابان صفائیه · نمایشگاه مرکزی گالری MAH',
+    note: 'امکان بازدید حضوری در قم و تهران با هماهنگی قبلی',
+    icon: 'location',
+  },
+  {
+    id: 'phone',
+    label: 'شماره تماس مستقیم',
+    value: '+98 912 345 6789',
+    note: 'پاسخ‌گویی و مشاوره همه‌روزه از ۱۰ تا ۲۰',
+    href: 'tel:+989123456789',
+    icon: 'phone',
+    ltr: true,
+  },
+  {
+    id: 'email',
+    label: 'پست الکترونیک',
+    value: 'mah@mahcarpets.com',
+    href: 'mailto:mah@mahcarpets.com',
+    icon: 'mail',
+    ltr: true,
+  },
+];
+
+export const SOCIAL_CHANNELS: SocialChannel[] = [
+  {
+    id: 'whatsapp',
+    name: 'واتساپ گالری',
+    handle: '+98 912 345 6789',
+    description: 'استعلام فوری قیمت، دریافت عکس‌های باکیفیت و مشاورهٔ چیدمان',
+    href: 'https://wa.me/989123456789',
+    icon: 'whatsapp',
+    ltr: true,
+  },
+  {
+    id: 'telegram',
+    name: 'تلگرام گالری MAH',
+    handle: '@mahcarpets',
+    description: 'ارتباط مستقیم با کارشناس و مشاهدهٔ کاتالوگ کامل آثار',
+    href: 'https://t.me/mahcarpets',
+    icon: 'telegram',
+    ltr: true,
+  },
+  {
+    id: 'instagram',
+    name: 'اینستاگرام',
+    handle: '@mahcarpets',
+    description: 'تماشای بافت‌های تازه، جزئیات ابریشم و نمونه‌های نصب‌شده در منازل',
+    href: 'https://instagram.com/mahcarpets',
+    icon: 'instagram',
+    ltr: true,
+  },
+];

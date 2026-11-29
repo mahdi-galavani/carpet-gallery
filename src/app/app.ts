@@ -9,21 +9,21 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   BLOG_POSTS,
   BlogPost,
   CARPETS,
   CATEGORIES,
+  CONTACT_ITEMS,
   Carpet,
   EXHIBITION_SLIDES,
-  SOCIAL_LINKS,
+  SOCIAL_CHANNELS,
   WEAVING_CHAPTERS,
 } from './data/carpets';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule],
+  imports: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -41,7 +41,8 @@ export class App implements OnInit {
   readonly carpets = CARPETS;
   readonly schools = CATEGORIES;
   readonly blogPosts = BLOG_POSTS;
-  readonly social = SOCIAL_LINKS;
+  readonly contactItems = CONTACT_ITEMS;
+  readonly socialChannels = SOCIAL_CHANNELS;
 
   readonly currentSlide = signal(0);
   readonly previousSlide = signal<number | null>(null);
@@ -53,13 +54,6 @@ export class App implements OnInit {
   readonly selectedSchool = signal('همه');
   readonly selectedCarpet = signal<Carpet | null>(null);
   readonly selectedPost = signal<BlogPost | null>(null);
-  readonly contactSubmitted = signal(false);
-
-  readonly contactForm = new FormGroup({
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    contact: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    note: new FormControl('', { nonNullable: true }),
-  });
 
   readonly menuOpen = signal(false);
   readonly scrolled = signal(false);
@@ -237,19 +231,6 @@ export class App implements OnInit {
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
-  }
-
-  submitContact(): void {
-    if (this.contactForm.invalid) {
-      this.contactForm.markAllAsTouched();
-      return;
-    }
-    this.contactSubmitted.set(true);
-    this.contactForm.reset();
-  }
-
-  resetContact(): void {
-    this.contactSubmitted.set(false);
   }
 
   navigate(event: MouseEvent, id: string): void {
