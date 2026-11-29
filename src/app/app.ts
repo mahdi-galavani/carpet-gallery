@@ -51,7 +51,6 @@ export class App implements OnInit {
 
   readonly activeChapterIndex = signal(0);
   readonly selectedSchool = signal('همه');
-  readonly activeSchoolIndex = signal(0);
   readonly selectedCarpet = signal<Carpet | null>(null);
   readonly selectedPost = signal<BlogPost | null>(null);
   readonly contactSubmitted = signal(false);
@@ -67,7 +66,6 @@ export class App implements OnInit {
 
   readonly activeSlide = computed(() => this.slides[this.currentSlide()]);
   readonly activeChapter = computed(() => this.chapters[this.activeChapterIndex()]);
-  readonly activeSchool = computed(() => this.schools[this.activeSchoolIndex()]);
 
   readonly filteredCarpets = computed(() => {
     const filter = this.selectedSchool();
@@ -208,15 +206,6 @@ export class App implements OnInit {
 
   selectSchoolFilter(schoolName: string): void {
     this.selectedSchool.set(schoolName);
-  }
-
-  selectSchoolShowcase(index: number): void {
-    this.activeSchoolIndex.set(index);
-  }
-
-  exploreSchoolInGallery(schoolName: string): void {
-    this.selectedSchool.set(schoolName);
-    this.scrollToSection('products');
   }
 
   openCarpet(carpet: Carpet): void {
