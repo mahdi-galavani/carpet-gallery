@@ -857,6 +857,13 @@ section[id] {
   gap: 48px 30px;
 }
 
+.artwork-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
 .artwork-trigger {
   display: block;
   width: 100%;
@@ -915,6 +922,72 @@ section[id] {
   margin: 0;
   font-size: 0.84rem;
   color: var(--ink-muted);
+}
+
+.card-inquiry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-inline: 2px;
+}
+
+.inquiry-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.inquiry-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.inquiry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.inquiry-chip svg {
+  color: var(--gold-accent);
+  transition: color 0.22s ease;
+}
+
+.inquiry-chip:hover {
+  background: var(--bg-parchment);
+  color: var(--gold-accent);
+  transform: translateY(-1px);
+}
+
+.inquiry-chip-call {
+  background: rgba(148, 111, 44, 0.12);
+  color: var(--gold-accent);
+}
+
+.inquiry-chip-call:hover {
+  background: var(--gold-accent);
+  color: #fffaf0;
+}
+
+.inquiry-chip-call:hover svg {
+  color: #fffaf0;
 }
 
 .empty-gallery {
@@ -1544,12 +1617,78 @@ a.contact-value:hover {
   color: var(--ink-primary);
 }
 
-.modal-footer-bar {
-  margin-top: auto;
-  padding-top: 8px;
+.modal-inquiry-box {
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-ivory);
+}
+
+.modal-inquiry-title {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.modal-inquiry-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-inquiry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.modal-inquiry-btn svg {
+  color: var(--gold-accent);
+  transition: color 0.22s ease;
+}
+
+.modal-inquiry-btn:hover {
+  background: #ffffff;
+  color: var(--gold-accent);
+  transform: translateY(-1px);
+}
+
+.modal-inquiry-primary {
+  background: var(--gold-accent);
+  color: #fffaf0;
+}
+
+.modal-inquiry-primary svg {
+  color: #fffaf0;
+}
+
+.modal-inquiry-primary:hover {
+  background: #7c5c22;
+  color: #fffaf0;
+}
+
+.modal-footer-bar {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 16px;
   flex-wrap: wrap;
 }

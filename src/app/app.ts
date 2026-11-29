@@ -285,6 +285,25 @@ export class App implements OnInit {
     }
   }
 
+  getWhatsappInquiryUrl(carpet: Carpet): string {
+    const base =
+      this.socialChannels.find((channel) => channel.id === 'whatsapp')?.href ??
+      'https://wa.me/989123456789';
+    const message = `سلام، برای استعلام قیمت و جزئیات فرش «${carpet.name}» (${carpet.dimensions}) از گالری MAH پیام می‌دهم.`;
+    return `${base}?text=${encodeURIComponent(message)}`;
+  }
+
+  get telegramHref(): string {
+    return (
+      this.socialChannels.find((channel) => channel.id === 'telegram')?.href ??
+      'https://t.me/mahcarpets'
+    );
+  }
+
+  get phoneHref(): string {
+    return this.contactItems.find((item) => item.id === 'phone')?.href ?? 'tel:+989123456789';
+  }
+
   formatPersianIndex(value: number): string {
     const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
     return String(value)
