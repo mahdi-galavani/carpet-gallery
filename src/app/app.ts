@@ -49,6 +49,8 @@ export class App implements OnInit {
   readonly slideDirection = signal<'next' | 'prev'>('next');
   readonly slideshowPaused = signal(false);
   readonly slideTick = signal(0);
+  readonly heroParallaxX = signal(0);
+  readonly heroParallaxY = signal(0);
 
   readonly activeChapterIndex = signal(0);
   readonly selectedSchool = signal('همه');
@@ -57,6 +59,7 @@ export class App implements OnInit {
 
   readonly menuOpen = signal(false);
   readonly scrolled = signal(false);
+  readonly activeSection = signal('exhibition');
 
   readonly activeSlide = computed(() => this.slides[this.currentSlide()]);
   readonly activeChapter = computed(() => this.chapters[this.activeChapterIndex()]);
@@ -80,6 +83,10 @@ export class App implements OnInit {
 
   private timerId: ReturnType<typeof setInterval> | null = null;
   private turnTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private reducedMotion = false;
+  private touchStartX = 0;
+  private touchStartY = 0;
+  private touchStartTime = 0;
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -89,6 +96,7 @@ export class App implements OnInit {
     this.onScroll();
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reducedMotion = prefersReducedMotion;
     if (!prefersReducedMotion) {
       this.startAutoSlide();
     } else {
@@ -194,6 +202,51 @@ export class App implements OnInit {
     }
   }
 
+  onHeroPointerMove(event: PointerEvent): void {
+    if (!isPlatformBrowser(this.platformId) || this.reducedMotion || event.pointerType === 'touch') {
+      return;
+    }
+    const target = event.currentTarget as HTMLElement | null;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    this.heroParallaxX.set(Number(Math.max(-1, Math.min(1, nx)).toFixed(3)));
+    this.heroParallaxY.set(Number(Math.max(-1, Math.min(1, ny)).toFixed(3)));
+  }
+
+  onHeroPointerLeave(): void {
+    this.heroParallaxX.set(0);
+    this.heroParallaxY.set(0);
+  }
+
+  onHeroTouchStart(event: TouchEvent): void {
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    this.touchStartX = touch.clientX;
+    this.touchStartY = touch.clientY;
+    this.touchStartTime = Date.now();
+  }
+
+  onHeroTouchEnd(event: TouchEvent): void {
+    if (event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - this.touchStartX;
+    const dy = touch.clientY - this.touchStartY;
+    const elapsed = Date.now() - this.touchStartTime;
+
+    if (elapsed > 750 || Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.2) {
+      return;
+    }
+
+    if (dx < 0) {
+      this.nextSlide();
+    } else {
+      this.prevSlide();
+    }
+  }
+
   setChapter(index: number): void {
     this.activeChapterIndex.set(index);
   }
@@ -257,6 +310,16 @@ export class App implements OnInit {
     if (!isPlatformBrowser(this.platformId)) return;
     const threshold = Math.min(260, Math.max(120, window.innerHeight * 0.45));
     this.scrolled.set(window.scrollY > threshold);
+
+    const ids = ['contact', 'blog', 'about', 'products', 'exhibition'];
+    const marker = window.scrollY + 140;
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= marker) {
+        this.activeSection.set(id);
+        break;
+      }
+    }
   }
 
   onKeydown(event: KeyboardEvent): void {

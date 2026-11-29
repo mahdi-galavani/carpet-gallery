@@ -17,14 +17,18 @@ export interface Carpet {
   available: boolean;
 }
 
+export type SlideComposition = 'hanging' | 'macro' | 'architectural' | 'diptych' | 'atelier';
+
 export interface ExhibitionSlide {
   id: number;
   numeral: string;
+  composition: SlideComposition;
   kicker: string;
   title: string;
-  subtitle: string;
   caption: string;
   image: string;
+  secondaryImage?: string;
+  secondaryAlt?: string;
 }
 
 export interface WeavingChapter {
@@ -60,52 +64,49 @@ export const EXHIBITION_SLIDES: ExhibitionSlide[] = [
   {
     id: 1,
     numeral: '۰۱',
-    kicker: 'گالری تخصصی قالی دستباف · قم و تهران',
-    title: 'اصالتِ دستباف ایرانی، از کارگاهِ استادکار تا خانهٔ شما',
-    subtitle:
-      'گزینشی دقیق از فرش‌های تمام‌ابریشم قم، تبریز و دستبافت‌های اصیل ایران با شناسنامهٔ کامل بافت و ضمانت اصالت.',
-    caption: 'کارگاه بافت · گره‌زنی دستی بر چلهٔ ابریشم',
-    image: '/images/weaving-loom-hands.jpg',
+    composition: 'hanging',
+    kicker: 'تالار نمایشگاه · ابریشم قم',
+    title: 'قالی چون اثرِ نمایشگاهی',
+    caption: 'تمام‌ابریشم دست‌بافت قم بر دیوار عاجی گالری با نور طبیعی روز',
+    image: '/images/hero-gallery-hanging.jpg',
   },
   {
     id: 2,
     numeral: '۰۲',
-    kicker: 'الیاف طبیعی و رنگرزی سنتی',
-    title: 'رنگ‌های ثابت از عصارهٔ روناس، نیل و پوست گردو',
-    subtitle:
-      'پشم دست‌ریس و ابریشم خالص بدون رنگ‌های شیمیایی، با لطافت و درخششی که با گذشت زمان پخته‌تر می‌شود.',
-    caption: 'کلاف‌های ابریشم و پشم · رنگرزی گیاهی',
-    image: '/images/botanical-silk-skeins.jpg',
+    composition: 'macro',
+    kicker: 'نمای نزدیک · ۹۰ رج ابریشم',
+    title: 'هندسهٔ گره و گلِ شاه‌عباسی',
+    caption: 'تراکم بافت ریز و تابش ملایم ابریشم طبیعی با رنگ‌های گیاهی',
+    image: '/images/hero-macro-knots.jpg',
   },
   {
     id: 3,
     numeral: '۰۳',
-    kicker: 'مجموعهٔ کلکسیونی و تالاری',
-    title: 'نقشه‌های اصیل لچک‌وترنج، افشان و شاه‌عباسی',
-    subtitle:
-      'تناسب دقیق رنگ و رج‌شمار بالا، انتخاب‌شده برای هماهنگی با فضاهای کلاسیک و معماری معاصر.',
-    caption: 'فرش دستباف کلکسیونی · طرح لچک‌وترنج',
-    image: '/images/15378-1-desktop.jpg',
+    composition: 'architectural',
+    kicker: 'معماری و قالی · کلکسیون منتخب',
+    title: 'وقارِ ترنج در فضای معاصر',
+    caption: 'هم‌نشینی سنگ تراورتن، چوب گردو و نقشهٔ اصیل لچک‌وترنج',
+    image: '/images/hero-arch-hall.jpg',
   },
   {
     id: 4,
     numeral: '۰۴',
-    kicker: 'فرش‌های امضادار و کارگاهی',
-    title: 'کنترل کیفی کامل بافت، شیرازه و ریشه پیش از عرضه',
-    subtitle:
-      'هر تخته فرش از نظر یکنواختی پشت‌کار، سلامت گره‌ها و ثبات رنگ توسط کارشناسان گالری بررسی می‌شود.',
-    caption: 'جزئیات کتیبه و ظرافت بافت کارگاهی',
-    image: '/images/15378-5-desktop.jpg',
+    composition: 'diptych',
+    kicker: 'مطالعهٔ دوگانه · طرح و حاشیه',
+    title: 'گفت‌وگوی رنگ، تار و قاب',
+    caption: 'تقارن تاریخی و درخشش خاموش ابریشم در ترکیب‌بندی گالری',
+    image: '/images/gallery-hall-carpets.jpg',
+    secondaryImage: '/images/15378-1-desktop.jpg',
+    secondaryAlt: 'جزئیات ترنج و حاشیهٔ کتیبه‌دار فرش دستبافت',
   },
   {
     id: 5,
     numeral: '۰۵',
-    kicker: 'مشاورهٔ چیدمان و بازدید حضوری',
-    title: 'انتخابی مطمئن با امکان بررسی رنگ و ابعاد در فضای خانه',
-    subtitle:
-      'مشاورهٔ تخصصی برای انتخاب فرش متناسب با نور، ابعاد مبلمان و رنگ‌بندی منزل یا پروژهٔ معماری شما.',
-    caption: 'تالار نمایش آثار منتخب گالری MAH',
-    image: '/images/gallery-hall-carpets.jpg',
+    composition: 'atelier',
+    kicker: 'کارگاه بافت · اصالت دست',
+    title: 'آرامشِ دار و کلافِ ابریشم',
+    caption: 'چله‌کشی ابریشم و رنگرزی گیاهی در کارگاه سنتی گالری MAH',
+    image: '/images/hero-loom-atelier.jpg',
   },
 ];
 

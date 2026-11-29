@@ -17,11 +17,41 @@
   </a>
 
   <nav id="primary-nav" class="primary-nav" [class.open]="menuOpen()" aria-label="ناوبری گالری">
-    <a href="#exhibition" (click)="navigate($event, 'exhibition')">خانه</a>
-    <a href="#products" (click)="navigate($event, 'products')">محصولات</a>
-    <a href="#about" (click)="navigate($event, 'about')">درباره ما</a>
-    <a href="#blog" (click)="navigate($event, 'blog')">وبلاگ</a>
-    <a href="#contact" (click)="navigate($event, 'contact')">تماس با ما</a>
+    <a
+      href="#exhibition"
+      [class.is-current]="activeSection() === 'exhibition'"
+      (click)="navigate($event, 'exhibition')"
+    >
+      خانه
+    </a>
+    <a
+      href="#products"
+      [class.is-current]="activeSection() === 'products'"
+      (click)="navigate($event, 'products')"
+    >
+      محصولات
+    </a>
+    <a
+      href="#about"
+      [class.is-current]="activeSection() === 'about'"
+      (click)="navigate($event, 'about')"
+    >
+      درباره ما
+    </a>
+    <a
+      href="#blog"
+      [class.is-current]="activeSection() === 'blog'"
+      (click)="navigate($event, 'blog')"
+    >
+      وبلاگ
+    </a>
+    <a
+      href="#contact"
+      [class.is-current]="activeSection() === 'contact'"
+      (click)="navigate($event, 'contact')"
+    >
+      تماس با ما
+    </a>
   </nav>
 
   <button
@@ -29,28 +59,66 @@
     type="button"
     (click)="toggleMenu()"
     [attr.aria-expanded]="menuOpen()"
+    [attr.aria-label]="menuOpen() ? 'بستن فهرست' : 'باز کردن فهرست'"
     aria-controls="primary-nav"
   >
-    {{ menuOpen() ? 'بستن' : 'فهرست' }}
+    @if (menuOpen()) {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+      <span>بستن</span>
+    } @else {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 8h16M7 16h13" />
+      </svg>
+      <span>فهرست</span>
+    }
   </button>
 </header>
 
 <main id="top">
-  <!-- Section 1: Automatic Exhibition Slideshow (3D Folio Page-Turn) -->
-  <section class="exhibition-hero" id="exhibition" aria-label="نمایشگاه آغازین گالری MAH">
+  <!-- Section 1: Museum-Grade Persian Carpet Exhibition Slider -->
+  <section
+    class="exhibition-hero"
+    id="exhibition"
+    aria-label="نمایشگاه آغازین گالری MAH"
+    [style.--px]="heroParallaxX()"
+    [style.--py]="heroParallaxY()"
+    (pointermove)="onHeroPointerMove($event)"
+    (pointerleave)="onHeroPointerLeave()"
+    (touchstart)="onHeroTouchStart($event)"
+    (touchend)="onHeroTouchEnd($event)"
+  >
     <div class="slide-stage" [attr.data-direction]="slideDirection()" aria-hidden="true">
       @for (slide of slides; track slide.id; let i = $index) {
         <div
           class="slide-frame"
+          [attr.data-composition]="slide.composition"
           [class.is-active]="currentSlide() === i"
           [class.is-leaving]="previousSlide() === i"
         >
-          <img
-            class="slide-photo"
-            [src]="slide.image"
-            [alt]="slide.title"
-            referrerpolicy="no-referrer"
-          />
+          <div class="slide-parallax-layer">
+            <img
+              class="slide-photo"
+              [src]="slide.image"
+              [alt]="slide.title"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          @if (slide.composition === 'diptych' && slide.secondaryImage) {
+            <div class="diptych-inset">
+              <figure class="diptych-plate">
+                <img
+                  [src]="slide.secondaryImage"
+                  [alt]="slide.secondaryAlt || slide.title"
+                  referrerpolicy="no-referrer"
+                />
+                <figcaption class="diptych-tag">{{ slide.numeral }} · برشِ نقش</figcaption>
+              </figure>
+            </div>
+          }
+
           <span class="page-shadow"></span>
           <span class="page-glint"></span>
         </div>
@@ -59,34 +127,27 @@
     </div>
 
     <div class="exhibition-overlay">
-      <div class="exhibition-copy">
-        @for (slide of slides; track slide.id; let i = $index) {
-          @if (currentSlide() === i) {
-            <div class="poetic-block">
-              <p class="hero-kicker">{{ slide.kicker }}</p>
-              <h1 class="hero-title">{{ slide.title }}</h1>
-              <p class="hero-subtitle">{{ slide.subtitle }}</p>
-            </div>
-          }
-        }
+      <h1 class="sr-only">گالری MAH — نمایشگاه دیجیتال فرش دستباف ایران</h1>
 
-        <div class="hero-actions">
-          <a class="gallery-cta" href="#products" (click)="navigate($event, 'products')">
-            <span>مشاهدهٔ آثار گالری</span>
-            <span class="cta-arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="quiet-anchor" href="#contact" (click)="navigate($event, 'contact')">
-            مشاوره و هماهنگی بازدید
-          </a>
-        </div>
+      <div class="museum-placard-stack" aria-live="polite">
+        @for (slide of slides; track slide.id; let i = $index) {
+          <div class="museum-placard" [class.is-active]="currentSlide() === i">
+            <div class="placard-meta">
+              <span class="placard-index">{{ slide.numeral }}</span>
+              <span class="placard-dot" aria-hidden="true"></span>
+              <span class="placard-kicker">{{ slide.kicker }}</span>
+            </div>
+            <h2 class="placard-title">{{ slide.title }}</h2>
+            <p class="placard-caption">{{ slide.caption }}</p>
+          </div>
+        }
       </div>
 
       <div class="exhibition-bar">
-        <div class="slide-counter">
+        <div class="slide-counter" aria-label="شماره نگاره نمایشگاه">
           <span class="counter-current">{{ formatPersianIndex(currentSlide() + 1) }}</span>
           <span class="counter-sep" aria-hidden="true">/</span>
           <span class="counter-total">{{ formatPersianIndex(slides.length) }}</span>
-          <span class="slide-caption">{{ activeSlide().caption }}</span>
         </div>
 
         <div class="slide-controls">
@@ -116,7 +177,9 @@
               (click)="prevSlide()"
               aria-label="اسلاید پیشین"
             >
-              ›
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
             <button
               type="button"
@@ -124,7 +187,18 @@
               (click)="toggleSlideshow()"
               [attr.aria-pressed]="slideshowPaused()"
             >
-              {{ slideshowPaused() ? 'ادامه' : 'مکث' }}
+              @if (slideshowPaused()) {
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <span>ادامه</span>
+              } @else {
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+                <span>مکث</span>
+              }
             </button>
             <button
               type="button"
@@ -132,7 +206,9 @@
               (click)="nextSlide()"
               aria-label="اسلاید بعدی"
             >
-              ‹
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
           </div>
         </div>
