@@ -12,6 +12,8 @@ npm run build
 
 Open the address printed by the development server. The production build is written to `dist/`.
 
+GitHub Pages deploys `npm run build:github` to the root of the custom domain `kheirirugs.ir`. This build uses root-relative asset paths and is not intended to be served directly under the `/carpet-gallery/` project subpath.
+
 ## Content
 
 Edit `src/app/data/carpets.ts` to add or update carpets and regional collections. Give each carpet a unique ID and slug, choose a category matching a category name, and put replacement images in `public/images`. The current entries and images are illustrative; verify all details before presenting actual inventory.
