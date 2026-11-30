@@ -1,0 +1,206 @@
+<article class="artwork-detail-page" [attr.aria-label]="carpet().name">
+  <div class="section-container">
+    <!-- Top Exhibition Breadcrumb -->
+    <div class="detail-topbar">
+      <a class="detail-back-link" routerLink="/" fragment="products">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+        <span>بازگشت به تالار آثار</span>
+      </a>
+
+      <span class="detail-archive-pos">
+        {{ carpet().plateNumber }} · {{ formatPersianIndex(currentIndex() + 1) }} از {{ formatPersianIndex(carpets.length) }}
+      </span>
+    </div>
+
+    <!-- Main 2-Column Exhibition Viewing Room -->
+    <div class="detail-stage-grid">
+      <!-- Visual Inspection Column -->
+      <div class="detail-visual-col">
+        <div
+          class="detail-canvas-mat"
+          [class.is-zoomed]="zoomActive()"
+          (pointermove)="onStagePointerMove($event)"
+          (pointerleave)="onStagePointerLeave()"
+          (click)="toggleZoom()"
+        >
+          <img
+            class="detail-main-img"
+            [src]="activeImageUrl()"
+            [alt]="carpet().name"
+            [style.transform-origin]="zoomOriginX() + '% ' + zoomOriginY() + '%'"
+            referrerpolicy="no-referrer"
+          />
+
+          <button
+            type="button"
+            class="detail-zoom-btn"
+            (click)="$event.stopPropagation(); toggleZoom()"
+            [attr.aria-pressed]="zoomActive()"
+          >
+            @if (zoomActive()) {
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3M8 11h6" />
+              </svg>
+              <span>بازگشت به نمای کامل</span>
+            } @else {
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+              </svg>
+              <span>بزرگ‌نمایی بافت</span>
+            }
+          </button>
+        </div>
+
+        @if (carpet().gallery.length > 1) {
+          <div class="detail-angles" role="tablist" aria-label="زاویه‌های نمایش اثر">
+            @for (imgUrl of carpet().gallery; track imgUrl; let i = $index) {
+              <button
+                type="button"
+                class="detail-angle-btn"
+                [class.active]="activeImageIndex() === i"
+                (click)="selectAngle(i)"
+                [attr.aria-selected]="activeImageIndex() === i"
+              >
+                <img [src]="imgUrl" [alt]="angleLabels[i] || carpet().name" referrerpolicy="no-referrer" />
+                <span>{{ angleLabels[i] || ('نما ' + formatPersianIndex(i + 1)) }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Curatorial Plaque & Technical Archive Column -->
+      <div class="detail-info-col">
+        <div class="detail-plaque-kicker">
+          <span>{{ carpet().provenanceTag }}</span>
+          <span aria-hidden="true">·</span>
+          <span class="detail-latin" dir="ltr">{{ carpet().englishName }}</span>
+        </div>
+
+        <h1 class="detail-title">{{ carpet().name }}</h1>
+        <p class="detail-lead">{{ carpet().description }}</p>
+        <p class="detail-note">{{ carpet().poeticNote }}</p>
+
+        <dl class="spec-grid detail-spec-grid">
+          <div class="spec-tile">
+            <dt>مکتب و خاستگاه</dt>
+            <dd>{{ carpet().region }}</dd>
+          </div>
+          <div class="spec-tile">
+            <dt>تراکم و گره</dt>
+            <dd>{{ carpet().knotDensity }}</dd>
+          </div>
+          <div class="spec-tile">
+            <dt>الیاف و جنس</dt>
+            <dd>{{ carpet().materials }}</dd>
+          </div>
+          <div class="spec-tile">
+            <dt>طیف رنگ</dt>
+            <dd>{{ carpet().colors }}</dd>
+          </div>
+          <div class="spec-tile">
+            <dt>ابعاد دقیق</dt>
+            <dd>{{ carpet().dimensions }}</dd>
+          </div>
+          <div class="spec-tile">
+            <dt>وضعیت اثر</dt>
+            <dd>آمادهٔ بازدید و ارائه با شناسنامه</dd>
+          </div>
+        </dl>
+
+        <!-- Exclusive Artwork Inquiry Section -->
+        <div class="modal-inquiry-box detail-inquiry-box">
+          <span class="modal-inquiry-title">استعلام قیمت، دریافت ویدئوی نور روز و هماهنگی بازدید:</span>
+          <div class="modal-inquiry-actions">
+            <a
+              class="modal-inquiry-btn modal-inquiry-primary"
+              [href]="getWhatsappInquiryUrl(carpet())"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.4.4-2.4.1-1.8-.5-3.6-2.3-4.1-4.1-.3-1-.2-1.9.1-2.4z" />
+              </svg>
+              <span>واتساپ</span>
+            </a>
+
+            <a
+              class="modal-inquiry-btn"
+              [href]="telegramHref"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.5 4.5 2.5 11.8l6.8 2.4 2.5 6.3 3.4-4.1 4.6 3.3 1.7-15.2z" />
+                <path d="M9.3 14.2 21.5 4.5" />
+              </svg>
+              <span>تلگرام</span>
+            </a>
+
+            <a class="modal-inquiry-btn" [href]="phoneHref">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+              </svg>
+              <span>تماس مستقیم</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exhibition Corridor Prev / Next Navigation -->
+    <nav class="detail-corridor-nav" aria-label="جابه جایی میان آثار نمایشگاه">
+      <a class="corridor-link corridor-prev" [routerLink]="['/artwork', prevCarpet().slug]">
+        <img [src]="prevCarpet().image" [alt]="prevCarpet().name" referrerpolicy="no-referrer" />
+        <div>
+          <span class="corridor-dir">اثر پیشین</span>
+          <strong>{{ prevCarpet().name }}</strong>
+        </div>
+      </a>
+
+      <a class="corridor-link corridor-next" [routerLink]="['/artwork', nextCarpet().slug]">
+        <div>
+          <span class="corridor-dir">اثر بعدی</span>
+          <strong>{{ nextCarpet().name }}</strong>
+        </div>
+        <img [src]="nextCarpet().image" [alt]="nextCarpet().name" referrerpolicy="no-referrer" />
+      </a>
+    </nav>
+
+    <!-- Related Exhibition Pieces -->
+    <section class="detail-related" aria-labelledby="related-heading">
+      <div class="detail-related-head">
+        <h2 id="related-heading">آثار دیگر در تالار گالری</h2>
+        <a routerLink="/" fragment="products" class="quiet-link">مشاهدهٔ همهٔ آثار ←</a>
+      </div>
+
+      <div class="artwork-grid detail-related-grid">
+        @for (item of relatedCarpets(); track item.id) {
+          <article class="artwork-card">
+            <a class="artwork-trigger" [routerLink]="['/artwork', item.slug]">
+              <div class="artwork-frame-mat">
+                <div class="artwork-media">
+                  <img [src]="item.image" [alt]="item.name" loading="lazy" referrerpolicy="no-referrer" />
+                  <span class="artwork-hover-cue" aria-hidden="true">بازدید صفحهٔ اثر ←</span>
+                </div>
+              </div>
+              <div class="artwork-plaque">
+                <div class="artwork-plaque-top">
+                  <span class="artwork-plate">{{ item.plateNumber }}</span>
+                  <span class="artwork-provenance">{{ item.provenanceTag }}</span>
+                </div>
+                <h3 class="artwork-title">{{ item.name }}</h3>
+                <p class="artwork-sub">{{ item.dimensions }}</p>
+              </div>
+            </a>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+</article>

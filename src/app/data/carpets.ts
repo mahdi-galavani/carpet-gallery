@@ -1,10 +1,12 @@
 export interface Carpet {
   id: number;
+  plateNumber: string;
   slug: string;
   name: string;
   englishName: string;
   region: string;
   category: string;
+  provenanceTag: string;
   description: string;
   poeticNote: string;
   image: string;
@@ -15,6 +17,11 @@ export interface Carpet {
   knotDensity: string;
   featured: boolean;
   available: boolean;
+}
+
+export interface GalleryPillar {
+  value: string;
+  label: string;
 }
 
 export type SlideComposition = 'hanging' | 'macro' | 'architectural' | 'diptych' | 'atelier';
@@ -59,6 +66,12 @@ export interface BlogPost {
   body: string[];
   image: string;
 }
+
+export const GALLERY_PILLARS: GalleryPillar[] = [
+  { value: '۹۰ رج', label: 'ظرافت بافت تمام‌ابریشم قم' },
+  { value: '۱۰۰٪ طبیعی', label: 'ابریشم، پشم دست‌ریس و رنگ گیاهی' },
+  { value: 'قم و تهران', label: 'بازدید خصوصی تالار با هماهنگی' },
+];
 
 export const EXHIBITION_SLIDES: ExhibitionSlide[] = [
   {
@@ -140,16 +153,22 @@ export const WEAVING_CHAPTERS: WeavingChapter[] = [
 export const CARPETS: Carpet[] = [
   {
     id: 6,
+    plateNumber: 'اثر ۰۱',
     slug: 'qom-pure-silk',
     name: 'تمام‌ابریشم قم — باغ‌بهشت',
     englishName: 'QOM PURE SILK · 90 RAJ',
     region: 'قم',
     category: 'قم',
+    provenanceTag: 'مکتب قم · ۹۰ رج تمام‌ابریشم',
     description: 'تمام‌ابریشم ۹۰ رج با بازی نور کرم، صدفی و طلایی.',
     poeticNote:
       'خواب لطیف ابریشم طبیعی در این اثر باعث می‌شود با تغییر زاویهٔ نور روز، سایه‌روشن‌های کرم و طلایی به‌صورت زنده بدرخشند.',
     image: '/images/gallery-hall-carpets.jpg',
-    gallery: ['/images/gallery-hall-carpets.jpg'],
+    gallery: [
+      '/images/gallery-hall-carpets.jpg',
+      '/images/hero-gallery-hanging.jpg',
+      '/images/hero-macro-knots.jpg',
+    ],
     dimensions: '۲۰۰ × ۳۰۰ سانتی‌متر',
     materials: 'چله و پرز تمام‌ابریشم طبیعی',
     colors: 'کرم صدفی، طلایی شامپاینی، قهوه‌ای سوخته',
@@ -159,16 +178,22 @@ export const CARPETS: Carpet[] = [
   },
   {
     id: 1,
+    plateNumber: 'اثر ۰۲',
     slug: 'tabriz-khatibi-60',
     name: 'تبریز ۶۰ رج خطیبی — سالاری',
     englishName: 'TABRIZ KHATIBI · 60 RAJ',
     region: 'تبریز',
     category: 'تبریز',
+    provenanceTag: 'مکتب تبریز · ۶۰ رج چله‌ابریشم',
     description: 'چله‌ابریشم ۶۰ رج با زمینهٔ عاجی و گل‌ابریشم برجسته.',
     poeticNote:
       'قلم‌گیری ظریف، بافت یکدست و تعادل میان کرم عاجی و لاجوردی، این اثر را برای فضاهای رسمی و کلاسیک ماندگار کرده است.',
     image: '/images/15378-6-primary.webp.jpeg',
-    gallery: ['/images/15378-6-primary.webp.jpeg'],
+    gallery: [
+      '/images/15378-6-primary.webp.jpeg',
+      '/images/15378-5-desktop.jpg',
+      '/images/hero-arch-hall.jpg',
+    ],
     dimensions: '۲۰۰ × ۳۰۰ سانتی‌متر',
     materials: 'چله ابریشم، کرک مرینوس و گل‌ابریشم',
     colors: 'کرم عاجی، لاجوردی، طلایی مات',
@@ -178,16 +203,22 @@ export const CARPETS: Carpet[] = [
   },
   {
     id: 2,
+    plateNumber: 'اثر ۰۳',
     slug: 'heriz-tajeri-wool',
     name: 'هریس تاجری — ترنج کوهستانی',
     englishName: 'HERIZ TAJERI · WOOL',
     region: 'هریس',
     category: 'هریس',
+    provenanceTag: 'مکتب هریس · پشم دست‌ریس',
     description: 'پشم دست‌ریس بادوام با خطوط هندسی و طیف گرم روناسی.',
     poeticNote:
       'گره‌های مستحکم و هندسهٔ صریح هریس، گرمای اصیلی در کنار چوب، سنگ و مبلمان معاصر پدید می‌آورد.',
     image: '/images/b-70-17c.jpeg',
-    gallery: ['/images/b-70-17c.jpeg'],
+    gallery: [
+      '/images/b-70-17c.jpeg',
+      '/images/b-70-17c (1).jpeg',
+      '/images/hero-loom-atelier.jpg',
+    ],
     dimensions: '۲۵۰ × ۳۵۰ سانتی‌متر',
     materials: 'پشم دست‌ریس آذربایجان و تار پنبه‌ای',
     colors: 'روناسی، کرم گرم، اُخرایی، سرمه‌ای',
@@ -197,16 +228,22 @@ export const CARPETS: Carpet[] = [
   },
   {
     id: 3,
+    plateNumber: 'اثر ۰۴',
     slug: 'ardabil-sheikh-safi',
     name: 'اردبیل — نقشهٔ شیخ‌صفی',
     englishName: 'ARDABIL SHEIKH SAFI',
     region: 'اردبیل',
     category: 'اردبیل',
+    provenanceTag: 'مکتب اردبیل · کتیبه و ترنج صفوی',
     description: 'بازآفرینی وفادارانهٔ ترنج شانزده‌پر در زمینهٔ لاجوردی عمیق.',
     poeticNote:
       'توازن میان ترنج مرکزی، قندیل‌ها و حاشیهٔ کتیبه‌دار، تمرکز بصری باشکوهی به تالارهای بزرگ می‌بخشد.',
     image: '/images/15378-1-desktop.jpg',
-    gallery: ['/images/15378-1-desktop.jpg'],
+    gallery: [
+      '/images/15378-1-desktop.jpg',
+      '/images/15378-2-desktop.jpg',
+      '/images/hero-arch-hall.jpg',
+    ],
     dimensions: '۳۰۰ × ۴۰۰ سانتی‌متر',
     materials: 'چله ابریشم و پرز پشم ظریف دست‌ریس',
     colors: 'سرمه‌ای لاجوردی، طلایی زعفرانی، کرم',
@@ -216,16 +253,22 @@ export const CARPETS: Carpet[] = [
   },
   {
     id: 4,
+    plateNumber: 'اثر ۰۵',
     slug: 'sarab-natural-wool',
     name: 'قالیچهٔ سراب — پشم خودرنگ',
     englishName: 'SARAB NATURAL WOOL',
     region: 'سراب',
     category: 'سراب',
+    provenanceTag: 'مکتب سراب · الیاف خودرنگ طبیعی',
     description: 'طراحی خلوت در طیف طبیعی شتری، عسلی و کرم.',
     poeticNote:
       'پشم بدون رنگ‌بری با سایه‌روشن‌های طبیعی، انتخابی آرام برای فضاهای مینیمال و روشن است.',
     image: '/images/download (4).jpg',
-    gallery: ['/images/download (4).jpg'],
+    gallery: [
+      '/images/download (4).jpg',
+      '/images/botanical-silk-skeins.jpg',
+      '/images/hero-loom-atelier.jpg',
+    ],
     dimensions: '۱۵۰ × ۲۵۰ سانتی‌متر',
     materials: 'پشم طبیعی خودرنگ گوسفند و شتر',
     colors: 'کرم، عسلی، شتری، گردویی',
@@ -235,16 +278,22 @@ export const CARPETS: Carpet[] = [
   },
   {
     id: 5,
+    plateNumber: 'اثر ۰۶',
     slug: 'azarbaijan-mahi',
     name: 'آذربایجان — نقشهٔ ریزه‌ماهی',
     englishName: 'AZERBAIJAN MAHI',
     region: 'آذربایجان',
     category: 'آذربایجان',
+    provenanceTag: 'مکتب آذربایجان · طرح سراسری افشان',
     description: 'نقشهٔ سراسری افشان بدون ترنج مرکزی با رنگرزی گیاهی.',
     poeticNote:
       'تکرار موزون ریزه‌ماهی بدون محدودیت مرکز، آزادی کاملی در چیدمان میز و مبلمان ایجاد می‌کند.',
     image: '/images/Flare Aspect Bordeaux Rug.jpg',
-    gallery: ['/images/Flare Aspect Bordeaux Rug.jpg'],
+    gallery: [
+      '/images/Flare Aspect Bordeaux Rug.jpg',
+      '/images/download (6).jpg',
+      '/images/hero-macro-knots.jpg',
+    ],
     dimensions: '۲۰۰ × ۳۰۰ سانتی‌متر',
     materials: 'پشم مرغوب با رنگرزی گیاهی',
     colors: 'عنابی پخته، کرم شامپاینی، خاکی',

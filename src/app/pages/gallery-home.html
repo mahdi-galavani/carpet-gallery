@@ -1,0 +1,624 @@
+<!-- Section 1: Museum-Grade Persian Carpet Exhibition Slider -->
+<section
+  class="exhibition-hero"
+  id="exhibition"
+  aria-label="نمایشگاه آغازین گالری MAH"
+  [style.--px]="heroParallaxX()"
+  [style.--py]="heroParallaxY()"
+  (pointermove)="onHeroPointerMove($event)"
+  (pointerleave)="onHeroPointerLeave()"
+  (touchstart)="onHeroTouchStart($event)"
+  (touchend)="onHeroTouchEnd($event)"
+>
+  <div class="slide-stage" [attr.data-direction]="slideDirection()" aria-hidden="true">
+    @for (slide of slides; track slide.id; let i = $index) {
+      <div
+        class="slide-frame"
+        [attr.data-composition]="slide.composition"
+        [class.is-active]="currentSlide() === i"
+        [class.is-leaving]="previousSlide() === i"
+      >
+        <div class="slide-parallax-layer">
+          <img
+            class="slide-photo"
+            [src]="slide.image"
+            [alt]="slide.title"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+
+        @if (slide.composition === 'diptych' && slide.secondaryImage) {
+          <div class="diptych-inset">
+            <figure class="diptych-plate">
+              <img
+                [src]="slide.secondaryImage"
+                [alt]="slide.secondaryAlt || slide.title"
+                referrerpolicy="no-referrer"
+              />
+              <figcaption class="diptych-tag">{{ slide.numeral }} · برشِ نقش</figcaption>
+            </figure>
+          </div>
+        }
+
+        <span class="page-shadow"></span>
+        <span class="page-glint"></span>
+      </div>
+    }
+    <div class="exhibition-scrim"></div>
+  </div>
+
+  <div class="exhibition-overlay">
+    <h1 class="sr-only">گالری MAH — نمایشگاه دیجیتال فرش دستباف ایران</h1>
+
+    <div class="museum-placard-stack" aria-live="polite">
+      @for (slide of slides; track slide.id; let i = $index) {
+        <div class="museum-placard" [class.is-active]="currentSlide() === i">
+          <div class="placard-meta">
+            <span class="placard-index">{{ slide.numeral }}</span>
+            <span class="placard-dot" aria-hidden="true"></span>
+            <span class="placard-kicker">{{ slide.kicker }}</span>
+          </div>
+          <h2 class="placard-title">{{ slide.title }}</h2>
+          <p class="placard-caption">{{ slide.caption }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="exhibition-bar">
+      <div class="slide-counter" aria-label="شماره نگاره نمایشگاه">
+        <span class="counter-current">{{ formatPersianIndex(currentSlide() + 1) }}</span>
+        <span class="counter-sep" aria-hidden="true">/</span>
+        <span class="counter-total">{{ formatPersianIndex(slides.length) }}</span>
+      </div>
+
+      <div class="slide-controls">
+        <div class="slide-dots" role="tablist" aria-label="انتخاب نگاره نمایشگاه">
+          @for (slide of slides; track slide.id; let i = $index) {
+            <button
+              type="button"
+              class="slide-dot"
+              [class.active]="currentSlide() === i"
+              (click)="goToSlide(i)"
+              [attr.aria-label]="'اسلاید ' + slide.numeral + ': ' + slide.title"
+              [attr.aria-selected]="currentSlide() === i"
+            >
+              <span class="dot-track">
+                @if (currentSlide() === i && !slideshowPaused()) {
+                  <span class="dot-fill" [attr.data-tick]="slideTick()"></span>
+                }
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="slide-arrows">
+          <button
+            type="button"
+            class="icon-btn"
+            (click)="prevSlide()"
+            aria-label="اسلاید پیشین"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="pause-btn"
+            (click)="toggleSlideshow()"
+            [attr.aria-pressed]="slideshowPaused()"
+          >
+            @if (slideshowPaused()) {
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <span>ادامه</span>
+            } @else {
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <span>مکث</span>
+            }
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            (click)="nextSlide()"
+            aria-label="اسلاید بعدی"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Fine Art Exhibition Room & Curated Works -->
+<section class="gallery-section section-space" id="products" aria-labelledby="gallery-heading">
+  <div class="section-container">
+    <div class="section-head reveal-block">
+      <div>
+        <p class="section-kicker">تالارِ آثار · مجموعهٔ گالری MAH</p>
+        <h2 id="gallery-heading" class="section-title">آثار دستباف بر پایهٔ مکتب و خاستگاه</h2>
+      </div>
+
+      <div class="section-head-actions">
+        <p class="section-subtitle">
+          هر اثر دارای صفحهٔ اختصاصی، جزئیات بافت و شناسنامهٔ اصالت است.
+        </p>
+        <button
+          type="button"
+          class="exhibition-tour-trigger"
+          (click)="openDigitalExhibition(0)"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="14" rx="2" />
+            <path d="M8 20h8M12 18v2" />
+          </svg>
+          <span>تور نمایشگاهی دیجیتال</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="curatorial-atlas reveal-block" role="tablist" aria-label="دسته‌بندی هنری و جغرافیایی آثار">
+      <button
+        type="button"
+        class="atlas-item atlas-item-all"
+        [class.active]="selectedSchool() === 'همه'"
+        (click)="selectSchoolFilter('همه')"
+        [attr.aria-selected]="selectedSchool() === 'همه'"
+      >
+        <span class="atlas-index">۰۰</span>
+        <span class="atlas-body">
+          <span class="atlas-origin">گالری ایران</span>
+          <strong class="atlas-name">کل مجموعه</strong>
+          <span class="atlas-style">تمامی مکاتب و دوره‌ها</span>
+        </span>
+      </button>
+
+      @for (school of schools; track school.name) {
+        <button
+          type="button"
+          class="atlas-item"
+          [class.active]="selectedSchool() === school.name"
+          (click)="selectSchoolFilter(school.name)"
+          [attr.aria-selected]="selectedSchool() === school.name"
+        >
+          <img
+            class="atlas-thumb"
+            [src]="school.image"
+            [alt]="'مکتب ' + school.name"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+          <span class="atlas-body">
+            <span class="atlas-origin">{{ school.origin }}</span>
+            <strong class="atlas-name">مکتب {{ school.name }}</strong>
+            <span class="atlas-style">{{ school.artisticStyle }}</span>
+          </span>
+        </button>
+      }
+    </div>
+
+    @if (activeSchoolMeta(); as school) {
+      <div class="school-chronicle">
+        <span class="chronicle-origin" dir="ltr">{{ school.en }}</span>
+        <span class="chronicle-sep" aria-hidden="true">·</span>
+        <p>{{ school.text }}</p>
+      </div>
+    }
+
+    <div class="artwork-grid">
+      @for (carpet of filteredCarpets(); track carpet.id) {
+        <article class="artwork-card reveal-block">
+          <a
+            class="artwork-trigger"
+            [routerLink]="['/artwork', carpet.slug]"
+            [attr.aria-label]="'بازدید صفحه اختصاصی اثر ' + carpet.name"
+          >
+            <div class="artwork-frame-mat">
+              <div class="artwork-media">
+                <img
+                  [src]="carpet.image"
+                  [alt]="carpet.name + ' — ' + carpet.region"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="artwork-hover-cue" aria-hidden="true">بازدید صفحهٔ اثر ←</span>
+              </div>
+            </div>
+
+            <div class="artwork-plaque">
+              <div class="artwork-plaque-top">
+                <span class="artwork-plate">{{ carpet.plateNumber }}</span>
+                <span class="artwork-provenance">{{ carpet.provenanceTag }}</span>
+              </div>
+              <h3 class="artwork-title">{{ carpet.name }}</h3>
+              <p class="artwork-sub">{{ carpet.dimensions }}</p>
+            </div>
+          </a>
+        </article>
+      } @empty {
+        <p class="empty-gallery">در این مکتب هنوز اثری ثبت نشده است.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Redesigned Curatorial Gallery Introduction -->
+<section class="about-section section-space" id="about" aria-labelledby="loom-heading">
+  <div class="section-container about-grid">
+    <div class="about-content reveal-block">
+      <p class="section-kicker">معرفی گالری MAH</p>
+      <h2 id="loom-heading" class="section-title">
+        تالارِ آرامش و اصالتِ
+        <span class="title-highlight">قالی دستباف ایران</span>
+      </h2>
+
+      <p class="about-lead">
+        گالری MAH هر اثر را پیش از حضور در نمایشگاه، از الیاف ابریشم و رنگرزی گیاهی تا یکدستی گره و هم‌نشینی با معماری معاصر بررسی می‌کند.
+      </p>
+
+      <div class="gallery-pillars" aria-label="شاخص‌های اصالت گالری">
+        @for (pillar of pillars; track pillar.value) {
+          <div class="pillar-item">
+            <strong class="pillar-value">{{ pillar.value }}</strong>
+            <span class="pillar-label">{{ pillar.label }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="chapter-stack" role="tablist" aria-label="روایت تصویری مراحل ارزیابی">
+        @for (chapter of chapters; track chapter.id; let i = $index) {
+          <button
+            type="button"
+            class="chapter-card"
+            [class.active]="activeChapterIndex() === i"
+            (click)="setChapter(i)"
+            [attr.aria-selected]="activeChapterIndex() === i"
+          >
+            <img
+              class="chapter-thumb"
+              [src]="chapter.image"
+              [alt]="chapter.title"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="chapter-copy">
+              <div class="chapter-head">
+                <span class="chapter-num">{{ chapter.numeral }}</span>
+                <strong class="chapter-name">{{ chapter.title }}</strong>
+              </div>
+              <p class="chapter-summary">{{ chapter.summary }}</p>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+
+    <figure class="about-figure reveal-block">
+      <div class="about-stage">
+        <span class="about-watermark" aria-hidden="true">{{ activeChapter().numeral }}</span>
+        <div class="about-media">
+          <img
+            [src]="activeChapter().image"
+            [alt]="activeChapter().figureCaption"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="about-detail-inset" aria-hidden="true">
+          <img
+            src="/images/hero-gallery-hanging.jpg"
+            alt=""
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        {{ activeChapter().figureCaption }}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Section 4: Blog & Visual Guides -->
+<section class="blog-section section-space" id="blog" aria-labelledby="blog-heading">
+  <div class="section-container">
+    <div class="section-head reveal-block">
+      <div>
+        <p class="section-kicker">دفترِ شناخت فرش</p>
+        <h2 id="blog-heading" class="section-title">یادداشت‌های کوتاه انتخاب و نگهداری</h2>
+      </div>
+      <p class="section-subtitle">
+        نکات کوتاه برای شناخت رنگ طبیعی، تناسب نقشه و نگهداری اصولی.
+      </p>
+    </div>
+
+    <div class="blog-grid">
+      @for (post of blogPosts; track post.id) {
+        <article class="blog-card reveal-block">
+          <button
+            type="button"
+            class="blog-trigger"
+            (click)="openPost(post)"
+            [attr.aria-label]="'خواندن مقاله ' + post.title"
+          >
+            <div class="blog-media">
+              <img
+                [src]="post.image"
+                [alt]="post.title"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="blog-meta">
+              <span>{{ post.category }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ post.readTime }}</span>
+            </div>
+            <h3 class="blog-title">{{ post.title }}</h3>
+            <p class="blog-excerpt">{{ post.excerpt }}</p>
+            <span class="blog-read">مطالعه ←</span>
+          </button>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Contact, Address & Social Channels -->
+<section class="contact-section section-space" id="contact" aria-labelledby="salon-heading">
+  <div class="section-container contact-grid">
+    <div class="contact-info reveal-block">
+      <div class="brand-seal" aria-hidden="true">
+        <img
+          src="/assets/aistudio/logo-svg__2__3ed6e5d6.svg"
+          alt=""
+          referrerpolicy="no-referrer"
+        />
+      </div>
+
+      <p class="section-kicker">تماس با گالری MAH</p>
+      <h2 id="salon-heading" class="section-title">
+        هماهنگی بازدید حضوری و مشاوره
+      </h2>
+      <p class="contact-lead">
+        برای بازدید حضوری در قم و تهران یا گفت‌وگو دربارهٔ آثار با ما در ارتباط باشید.
+      </p>
+
+      <div class="contact-details">
+        @for (item of contactItems; track item.id) {
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true">
+              @switch (item.icon) {
+                @case ('location') {
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                }
+                @case ('phone') {
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                  </svg>
+                }
+                @case ('mail') {
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                }
+                @default {
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                }
+              }
+            </span>
+            <div>
+              <span class="contact-label">{{ item.label }}</span>
+              @if (item.href) {
+                <a class="contact-value" [href]="item.href" [attr.dir]="item.ltr ? 'ltr' : null">
+                  {{ item.value }}
+                </a>
+              } @else {
+                <strong class="contact-value" [attr.dir]="item.ltr ? 'ltr' : null">
+                  {{ item.value }}
+                </strong>
+              }
+              @if (item.note) {
+                <p class="contact-note">{{ item.note }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="contact-surface reveal-block">
+      <div class="social-panel-head">
+        <h3>شبکه‌های اجتماعی</h3>
+        <p>کاتالوگ آثار، جزئیات بافت و ارتباط مستقیم با کارشناس.</p>
+      </div>
+
+      <div class="social-channel-list">
+        @for (channel of socialChannels; track channel.id) {
+          <a
+            class="social-channel-card"
+            [href]="channel.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="social-icon" aria-hidden="true">
+              @switch (channel.icon) {
+                @case ('whatsapp') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                    <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.4.4-2.4.1-1.8-.5-3.6-2.3-4.1-4.1-.3-1-.2-1.9.1-2.4z" />
+                  </svg>
+                }
+                @case ('telegram') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 4.5 2.5 11.8l6.8 2.4 2.5 6.3 3.4-4.1 4.6 3.3 1.7-15.2z" />
+                    <path d="M9.3 14.2 21.5 4.5" />
+                  </svg>
+                }
+                @case ('instagram') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                  </svg>
+                }
+                @default {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7" />
+                    <path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1l1.6-1.6" />
+                  </svg>
+                }
+              }
+            </span>
+
+            <div class="social-channel-body">
+              <div class="social-channel-head">
+                <strong>{{ channel.name }}</strong>
+                <span class="social-handle" [attr.dir]="channel.ltr ? 'ltr' : null">
+                  {{ channel.handle }}
+                </span>
+              </div>
+              <p>{{ channel.description }}</p>
+            </div>
+
+            <span class="social-arrow" aria-hidden="true">←</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guided Digital Exhibition Room Overlay -->
+@if (tourCarpet(); as carpet) {
+  <div
+    class="digital-exhibition-room"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'تور نمایشگاهی دیجیتال — ' + carpet.name"
+    (touchstart)="onTourTouchStart($event)"
+    (touchend)="onTourTouchEnd($event)"
+  >
+    <div class="tour-topbar">
+      <div class="tour-room-title">
+        <span class="tour-kicker">تور نمایشگاهی دیجیتال · گالری MAH</span>
+        <span class="tour-count">
+          {{ formatPersianIndex((exhibitionTourIndex() ?? 0) + 1) }} / {{ formatPersianIndex(carpets.length) }}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="tour-close-btn"
+        (click)="closeDigitalExhibition()"
+        aria-label="خروج از تور نمایشگاهی"
+      >
+        <span>خروج از تالار</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="tour-stage">
+      <button
+        type="button"
+        class="tour-nav-btn"
+        (click)="stepExhibitionTour(-1)"
+        aria-label="اثر پیشین"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+
+      <div class="tour-centerpiece">
+        <div class="tour-wall-frame">
+          <img [src]="carpet.image" [alt]="carpet.name" referrerpolicy="no-referrer" />
+        </div>
+
+        <div class="tour-plaque">
+          <span class="tour-plate">{{ carpet.plateNumber }} · {{ carpet.provenanceTag }}</span>
+          <h2>{{ carpet.name }}</h2>
+          <p>{{ carpet.poeticNote }}</p>
+          <div class="tour-plaque-footer">
+            <span>{{ carpet.dimensions }}</span>
+            <button
+              type="button"
+              class="tour-detail-link"
+              (click)="openTourArtworkPage(carpet.slug)"
+            >
+              <span>مشاهدهٔ صفحهٔ اختصاصی و استعلام</span>
+              <span>←</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="tour-nav-btn"
+        (click)="stepExhibitionTour(1)"
+        aria-label="اثر بعدی"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+}
+
+<!-- Article Reader Modal -->
+@if (selectedPost(); as post) {
+  <div class="monograph-backdrop" (click)="closePost()">
+    <article
+      class="article-modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="post.title"
+      (click)="$event.stopPropagation()"
+    >
+      <button class="modal-close" type="button" (click)="closePost()" aria-label="بستن مقاله">
+        ×
+      </button>
+
+      <div class="article-cover">
+        <img [src]="post.image" [alt]="post.title" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="article-content">
+        <div class="blog-meta">
+          <span>{{ post.category }}</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ post.date }}</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ post.readTime }}</span>
+        </div>
+
+        <h2>{{ post.title }}</h2>
+
+        <div class="article-paragraphs">
+          @for (paragraph of post.body; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+      </div>
+    </article>
+  </div>
+}
