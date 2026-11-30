@@ -29,6 +29,8 @@ import {
   templateUrl: './gallery-home.html',
   host: {
     '(document:keydown)': 'onKeydown($event)',
+    '(document:pointerup)': 'onLineHoldEnd()',
+    '(document:pointercancel)': 'onLineHoldEnd()',
   },
 })
 export class GalleryHome implements OnInit {
@@ -91,6 +93,9 @@ export class GalleryHome implements OnInit {
   private touchStartTime = 0;
   private tourTouchStartX = 0;
   private tourTouchStartY = 0;
+  private isHoldingLine = false;
+  private justEndedHold = false;
+  private holdGuardTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -125,6 +130,9 @@ export class GalleryHome implements OnInit {
       this.stopAutoSlide();
       if (this.turnTimeoutId !== null) {
         clearTimeout(this.turnTimeoutId);
+      }
+      if (this.holdGuardTimeoutId !== null) {
+        clearTimeout(this.holdGuardTimeoutId);
       }
       observer.disconnect();
     });
@@ -170,14 +178,59 @@ export class GalleryHome implements OnInit {
     this.triggerSlideChange(this.currentSlide() + step, step >= 0 ? 'next' : 'prev');
   }
 
+  onLineHoldStart(index: number, event: PointerEvent): void {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
+      return;
+    }
+    this.isHoldingLine = true;
+    const current = this.currentSlide();
+    const total = this.slides.length;
+    const normalized = ((index % total) + total) % total;
+    const direction: 'next' | 'prev' = normalized < current ? 'prev' : 'next';
+
+    this.slideshowPaused.set(true);
+    this.stopAutoSlide();
+    this.triggerSlideChange(normalized, direction);
+  }
+
+  onLineHoldEnd(): void {
+    if (!this.isHoldingLine) {
+      return;
+    }
+    this.isHoldingLine = false;
+    this.justEndedHold = true;
+    if (this.holdGuardTimeoutId !== null) {
+      clearTimeout(this.holdGuardTimeoutId);
+    }
+    this.holdGuardTimeoutId = setTimeout(() => {
+      this.justEndedHold = false;
+      this.holdGuardTimeoutId = null;
+    }, 60);
+
+    if (!this.reducedMotion) {
+      this.slideshowPaused.set(false);
+      this.slideTick.update((tick) => tick + 1);
+      if (isPlatformBrowser(this.platformId)) {
+        this.startAutoSlide();
+      }
+    }
+  }
+
   goToSlide(index: number): void {
+    if (this.justEndedHold) {
+      return;
+    }
     const current = this.currentSlide();
     const total = this.slides.length;
     const normalized = ((index % total) + total) % total;
     const direction: 'next' | 'prev' = normalized < current ? 'prev' : 'next';
     this.triggerSlideChange(normalized, direction);
-    if (isPlatformBrowser(this.platformId) && !this.slideshowPaused()) {
-      this.startAutoSlide();
+    if (!this.reducedMotion) {
+      this.slideshowPaused.set(false);
+      this.slideTick.update((tick) => tick + 1);
+      if (isPlatformBrowser(this.platformId)) {
+        this.startAutoSlide();
+      }
     }
   }
 
@@ -191,15 +244,6 @@ export class GalleryHome implements OnInit {
   prevSlide(): void {
     this.triggerSlideChange(this.currentSlide() - 1, 'prev');
     if (isPlatformBrowser(this.platformId) && !this.slideshowPaused()) {
-      this.startAutoSlide();
-    }
-  }
-
-  toggleSlideshow(): void {
-    const next = !this.slideshowPaused();
-    this.slideshowPaused.set(next);
-    if (!next && isPlatformBrowser(this.platformId)) {
-      this.slideTick.update((tick) => tick + 1);
       this.startAutoSlide();
     }
   }

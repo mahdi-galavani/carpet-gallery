@@ -71,67 +71,25 @@
         <span class="counter-total">{{ formatPersianIndex(slides.length) }}</span>
       </div>
 
-      <div class="slide-controls">
-        <div class="slide-dots" role="tablist" aria-label="انتخاب نگاره نمایشگاه">
-          @for (slide of slides; track slide.id; let i = $index) {
-            <button
-              type="button"
-              class="slide-dot"
-              [class.active]="currentSlide() === i"
-              (click)="goToSlide(i)"
-              [attr.aria-label]="'اسلاید ' + slide.numeral + ': ' + slide.title"
-              [attr.aria-selected]="currentSlide() === i"
-            >
-              <span class="dot-track">
-                @if (currentSlide() === i && !slideshowPaused()) {
-                  <span class="dot-fill" [attr.data-tick]="slideTick()"></span>
-                }
-              </span>
-            </button>
-          }
-        </div>
-
-        <div class="slide-arrows">
+      <div class="slide-dots" role="tablist" aria-label="انتخاب نگاره و مکث با نگه داشتن">
+        @for (slide of slides; track slide.id; let i = $index) {
           <button
             type="button"
-            class="icon-btn"
-            (click)="prevSlide()"
-            aria-label="اسلاید پیشین"
+            class="slide-dot"
+            [class.active]="currentSlide() === i"
+            [class.is-paused]="currentSlide() === i && slideshowPaused()"
+            (pointerdown)="onLineHoldStart(i, $event)"
+            (click)="goToSlide(i)"
+            [attr.aria-label]="'اسلاید ' + slide.numeral + ': ' + slide.title"
+            [attr.aria-selected]="currentSlide() === i"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <span class="dot-track">
+              @if (currentSlide() === i && !slideshowPaused()) {
+                <span class="dot-fill" [attr.data-tick]="slideTick()"></span>
+              }
+            </span>
           </button>
-          <button
-            type="button"
-            class="pause-btn"
-            (click)="toggleSlideshow()"
-            [attr.aria-pressed]="slideshowPaused()"
-          >
-            @if (slideshowPaused()) {
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4" />
-              </svg>
-              <span>ادامه</span>
-            } @else {
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <rect x="6" y="4" width="4" height="16" rx="1" />
-                <rect x="14" y="4" width="4" height="16" rx="1" />
-              </svg>
-              <span>مکث</span>
-            }
-          </button>
-          <button
-            type="button"
-            class="icon-btn"
-            (click)="nextSlide()"
-            aria-label="اسلاید بعدی"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-        </div>
+        }
       </div>
     </div>
   </div>

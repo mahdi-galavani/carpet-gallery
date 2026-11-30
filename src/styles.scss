@@ -682,25 +682,25 @@ section[id] {
   color: rgba(250, 246, 238, 0.58);
 }
 
-.slide-controls {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
 .slide-dots {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .slide-dot {
-  padding: 10px 0;
+  padding: 18px 0;
+  min-height: 44px;
   background: none;
   border: 0;
-  width: 34px;
+  width: 44px;
+  cursor: pointer;
   display: flex;
   align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
 }
 
 .dot-track {
@@ -711,10 +711,22 @@ section[id] {
   border-radius: 2px;
   background: rgba(250, 246, 238, 0.28);
   overflow: hidden;
+  transition:
+    background-color 0.25s ease,
+    height 0.25s ease;
+}
+
+.slide-dot:hover .dot-track {
+  background: rgba(250, 246, 238, 0.62);
 }
 
 .slide-dot.active .dot-track {
-  background: rgba(226, 197, 136, 0.35);
+  height: 2.5px;
+  background: rgba(226, 197, 136, 0.38);
+}
+
+.slide-dot.active.is-paused .dot-track {
+  background: var(--gold-luminous);
 }
 
 .dot-fill {
@@ -732,48 +744,6 @@ section[id] {
   to {
     transform: scaleX(1);
   }
-}
-
-.slide-arrows {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-
-.icon-btn,
-.pause-btn {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 0;
-  border-radius: 10px;
-  color: #faf6ee;
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.icon-btn {
-  width: 36px;
-}
-
-.pause-btn {
-  gap: 6px;
-  padding: 0 14px;
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
-.icon-btn:hover,
-.pause-btn:hover {
-  background: rgba(226, 197, 136, 0.26);
-  color: var(--gold-luminous);
 }
 
 /* ==========================================================================
@@ -2600,9 +2570,25 @@ a.contact-value:hover {
   }
 
   .exhibition-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .slide-dots {
+    flex: 1;
+    justify-content: flex-end;
+    max-width: 220px;
+    gap: 6px;
+  }
+
+  .slide-dot {
+    flex: 1;
+    width: auto;
+    min-width: 24px;
+    max-width: 40px;
   }
 
   .curatorial-atlas {
