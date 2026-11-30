@@ -72,6 +72,14 @@ export class App implements OnInit {
     return this.carpets.filter((c) => c.category === filter);
   });
 
+  readonly activeSchoolMeta = computed(() => {
+    const filter = this.selectedSchool();
+    if (filter === 'همه') {
+      return null;
+    }
+    return this.schools.find((s) => s.name === filter) ?? null;
+  });
+
   readonly selectedCarpetPosition = computed(() => {
     const carpet = this.selectedCarpet();
     if (!carpet) return null;
